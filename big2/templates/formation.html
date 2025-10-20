@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+    <div>
+        <h1 class="text-4xl font-bold text-center my-10 text-black">Nos Formations</h1>
+        <p class="text-center pb-12">Trouvez la formation qui vous correspond et montez en compétence</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
+            {% for formation in formations %}
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h2 class="text-2xl font-semibold mb-4">{{ formation.description }} <br><span class="text-sm text-fuchsia-500">{{ formation.title }}</span></h2>
+
+                    {% if formation.image %}
+                        {# Si l'image existe, affiche-la en utilisant .url #}
+                        <img 
+                            src="{{ formation.image.url }}" 
+                            alt="{{ formation.title }}" 
+                            class="w-full h-48 object-cover hover:scale-105 transition-all duration-300 rounded-md mb-4"
+                        >
+                    {% else %}
+                        {# Si l'image n'existe pas, affiche une image par défaut (placeholder) #}
+                        <div class="w-full h-48 bg-gray-300 flex items-center justify-center rounded-md mb-4">
+                            <span class="text-gray-600">Pas d'image de couverture</span>
+                        </div>
+                    {% endif %}
+                    <p class="text-sm text-gray-500 mb-2">Durée: {{ formation.time }} heures</p>
+                    <p class="text-sm text-gray-500 mb-4">Niveau: {{ formation.level }}</p>
+                    <button class="flex gap-2 bg-gradient-to-tr from-fuchsia-600 to-blue-500 text-white px-4 py-2 rounded-md font-semibold hover:from-fuchsia-700 hover:to-blue-600 transition-colors duration-300">
+                        <span>Voir la formation</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" d="M6 12.4h12M12.6 7l5.4 5.4l-5.4 5.4"/></svg>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+{% endblock content %}
+
