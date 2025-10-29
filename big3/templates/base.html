@@ -1,0 +1,64 @@
+
+{% load static %}
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="{% static 'tailwind.js' %}"></script>
+    <script src="{% static 'htmx.js' %}"></script>
+</head>
+<body class="bg-slate-100 text-gray-600 ">
+    <header class="w-full fixed top-0 left-0 z-50">
+        <!-- lg screen -->
+        <nav class="flex justify-between items-center p-4 bg-white shadow-md cursor-pointer">
+            <a href="{% url "index" %}">
+                <div class="flex justify-between items-center gap-2">
+                    <div class="bg-gradient-to-tr from-fuchsia-600 to-blue-500 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13m9-13v13m9-13v13"/></svg>
+                    </div>
+                    <p class="font-bold text-black text-2xl">TutoNat</p>
+                </div>
+            </a>
+            <div class="md:flex md:justify-between md:items-center md:gap-10 hidden">
+                <a href="{% url "formation" %}"><button class=" text-lg {% if request.path == '/formation/' %}text-violet-600 {% else %}hover:text-violet-600 text-lg{% endif %} hover:bg-white/95 transition-all duration-300 hover:scale-110 ">Formation</button></a>
+                <a href="{% url "pricing" %}"><button class=" text-lg {% if request.path == '/pricing/' %}text-violet-600 {% else %}hover:text-violet-600 text-lg{% endif %} hover:bg-white/95 transition-all duration-300 hover:scale-110">Tarifs</button></a>
+                <div >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="hover:bg-slate-400 p-1  hover:rounded-lg transition-all duration-300 hover:scale-110" width="30" height="30" viewBox="0 0 24 24"><path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+            </div>
+            <div>
+                {% comment %} authentification {% endcomment %}
+                {% if user.is_authenticated %}
+                    <div class="md:flex md:items-center md:justify-between md:gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35"  class="bg-slate-400 p-1 rounded-full " viewBox="0 0 24 24"><path fill="#000000" d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z"/></svg>
+                        <p id="svg" class="text-black text-2xl">{{ user.username|upper }}</p>
+                    </div>
+                {% else %}
+                    <div class="md:flex md:justify-between mditems-center gap-4">
+                        <a href="{% url "login" %}"><button class="bg-slate-200 shadow-md text-black transition-all duration-300 px-4 py-2 hover:bg-slate-300 hover:ring-2 hover:ring-opacity-50 hover:ring-fuchsia-600 rounded-md font-semibold text-center">
+                            connexion
+                        </button></a>
+                        <a href="{% url "register" %}"><button class="bg-gradient-to-tr from-fuchsia-600 to-blue-500 transition-all duration-300 hover:ring-black hover:ring-2 hover:ring-opacity-80  text-white px-4 py-2 rounded-md font-semibold text-center">
+                            S'inscrire
+                        </button></a>
+                    </div>
+                {% endif %}
+            </div>
+                
+        </nav>
+        <!-- md screen -->
+        
+        <!-- sm screen -->
+    </header>
+    <main class="pt-20 text-xl">
+        {% block content %}{% endblock content %}
+    </main>
+    
+</body>
+    <style>
+        #svg {
+            font-family: 'Courier New', Times, serif;
+        }
+    </style>
+</html>
