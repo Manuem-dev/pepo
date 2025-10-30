@@ -7,16 +7,20 @@ from .forms import CustomUserCreationForm
 # Create your views here.
 def index(request):
     return render(request, 'index.html')
+    
 
 def formation(request):
     formations = Formation.objects.all()
     messages.warning(request, "Veuillez vous inscrire ou vous connecter pour accéder aux formations.")
+
     context = {
         'formations': formations,
     }
     return render(request, 'formation.html', context)
 
 def pricing(request):
+    messages.warning(request, "Veuillez vous inscrire ou vous connecter pour accéder aux formations.")
+    
     gratuit = 0
     premium = 19.73
     context = {
