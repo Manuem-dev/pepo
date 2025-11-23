@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="container mx-auto px-4 py-12 cursor-default"> 
+        <h1 class="text-4xl font-bold text-center my-10 text-black">Des tarifs simples et flexibles</h1>
+        <p class="text-center">Choisissez l'offre qui correspond à vos objectifs</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+            <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                <h2 class="text-xl font-semibold pb-5">Gratuit</h2>
+                <h1 class="text-6xl font-bold pb-5 text-black">{{ gratuit }}€<span class="text-xl">/mois</span></h1>
+                <p class="pb-5 text-slate-400">Découvrez notre plateforme avec nos cours</p>
+                <ul class="space-y-3 pb-32">
+                    <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Accès aux cours gratuit</span></li>
+                    <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Crétion de compte</span></li>
+                    <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Formation d'introduction</span></li>
+                </ul>
+                {% if user.is_authenticated %}
+                <a href="{% url "formation" %}"><button class="px-4 py-2 hover:ring-2 hover:ring-opacity-50 hover:ring-fuchsia-600 rounded-lg text-lg font-medium shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-slate-300 grid place-self-center">Commencre gratuitement</button></a>
+                
+                {% else %}
+                <a href="{% url "login" %}"><button class="px-4 py-2 hover:ring-2 hover:ring-opacity-50 hover:ring-fuchsia-600 rounded-lg text-lg font-medium shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-slate-300 grid place-self-center">Commencre gratuitement</button></a>
+
+                {% endif %}
+            </div>
+            <div class="relative">
+                <p class="flex left-1/2 absolute transform -translate-x-1/2 flex-row-reverse gap-2 items-center justify-center -translate-y-4 bg-violet-700 rounded-2xl py-1 px-3"><span class="text-sm font-medium text-white">Le plus populaire</span><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="m12 .63l2.903 8.35l8.839.181l-7.045 5.341l2.56 8.462L12 17.914l-7.256 5.05l2.56-8.462L.259 9.161l8.839-.18L12 .63Zm0 6.092l-1.47 4.23l-4.478.091l3.569 2.706l-1.297 4.287L12 15.478l3.676 2.558l-1.296-4.287l3.568-2.706l-4.477-.09L12 6.721Z"/></svg></span></p>
+                <div class="bg-white ring-violet-700 ring-opacity-50 ring-2 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 ">
+                    
+                    <h2 class="text-xl font-semibold pb-5">Premium</h2>
+                        <h1 class="text-6xl font-bold pb-5 text-black">{{ premium }}€<span class="text-xl">/mois</span></h1>
+                    <p class="pb-5 text-slate-400">Débloquez tout notre catalogue et accélérez votre apprentissage</p>
+                    <ul class="space-y-3 pb-[90px]">
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Accès à tous cours</span></li>
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Accès à la communauté privée</span></li>
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Support prioritaire</span></li>
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Discussion avec les formateurs</span></li>
+                    </ul>
+                    {% if user.is_authenticated %}
+                        <a href=""<button class="text-black hover:ring-black hover:ring-2 hover:ring-opacity-80 rounded-lg text-lg font-medium px-4 py-2 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-gradient-to-tr from-fuchsia-600 to-blue-500 grid place-self-center">Passer au Premium</button></a>
+
+                    {% else %}
+                        <a href="{% url "login" %}"<button class="text-black hover:ring-black hover:ring-2 hover:ring-opacity-80 rounded-lg text-lg font-medium px-4 py-2 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-gradient-to-tr from-fuchsia-600 to-blue-500 grid place-self-center">Passer au Premium</button></a>
+
+                    {% endif %}
+                </div>
+                
+            </div>
+            <div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h2 class="text-xl font-semibold pb-5">Achat unique</h2>
+                    <h1 class="text-6xl font-bold pb-5 text-black">Variable<span class="text-xl">/formation</span></h1>
+                    <p class="pb-5 text-slate-400">Achetez un cours spécifique et ayez-y accès à vie</p>
+                    <ul class="space-y-3 pb-32">
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Accès à un cours spécifique à vie</span></li>
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Mises à jour incluses</span></li>
+                        <li class="flex gap-3 items-center"><span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path fill="violet" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4L9 16.2z"/></svg></span><span>Pas d'abonnement requis</span></li>
+                    </ul>
+                    <a href="{% url "formation" %}"><button class="text-center hover:ring-2 hover:ring-opacity-50 hover:ring-fuchsia-600 rounded-lg text-lg font-medium px-4 py-2 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-slate-300 grid place-self-center">Explorer les cours</button></a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+{% endblock content %}

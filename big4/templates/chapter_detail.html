@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md hidden md:block">
+        <div class="p-4 border-b">
+            <h2 class="text-lg font-semibold text-gray-800">{{ chapter.module.formation.description }}</h2>
+            <p class="text-sm text-gray-500 mt-1">Course Content</p>
+        </div>
+        <div class="overflow-y-auto h-[calc(100vh-80px)]">
+            {% for module in chapter.module.formation.modules.all %}
+                <div class="mb-2">
+                    <div class="px-4 py-2 bg-gray-50 font-medium text-gray-700 border-l-4 border-blue-500">
+                        {{ module.title }}
+                    </div>
+                    <ul>
+                        {% for chap in module.chapters.all %}
+                            <li>
+                                <a href="{% url 'chapter' chap.pk %}" 
+                                   class="block px-4 py-2 text-sm {% if chap == chapter %}bg-blue-100 text-blue-700 font-semibold{% else %}text-gray-600 hover:bg-gray-50{% endif %}">
+                                    <div class="flex justify-between items-center">
+                                        <span>{{ chap.title }}</span>
+                                        <span class="text-xs text-gray-400">{{ chap.duration }}</span>
+                                    </div>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Breadcrumb / Mobile Sidebar Toggle could go here -->
+            
+            <!-- Video Player -->
+            <div class="bg-black rounded-lg overflow-hidden shadow-lg aspect-w-16 aspect-h-9 mb-8">
+                {% if chapter.video_url %}
+                    <iframe src="{{ chapter.video_url }}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="w-full h-full"
+                            style="min-height: 500px;">
+                    </iframe>
+                {% else %}
+                    <div class="flex items-center justify-center h-96 text-white">
+                        <p>No video available for this chapter.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Chapter Info -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">{{ chapter.title }}</h1>
+                <p class="text-gray-600 mb-4">Module: {{ chapter.module.title }}</p>
+                <div class="prose max-w-none text-gray-700">
+                    <!-- Description would go here if it existed in the model -->
+                    <p>Duration: {{ chapter.duration }}</p>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between items-center mt-8">
+                {% with prev=chapter.get_previous_chapter next=chapter.get_next_chapter %}
+                    <div>
+                        {% if prev %}
+                            <a href="{% url 'chapter' prev.pk %}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                                ← Previous: {{ prev.title }}
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if next %}
+                            <a href="{% url 'chapter' next.pk %}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
+                                Next: {{ next.title }} →
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endwith %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
