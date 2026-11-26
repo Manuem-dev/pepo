@@ -4,6 +4,8 @@ from django.contrib import messages # Pour afficher des messages flash (succès,
 from .models import Formation, Chapter 
 from django.views.generic import CreateView, DetailView # Vues génériques basées sur des classes (CBV)
 from .forms import CustomUserCreationForm # Formulaire de création d'utilisateur personnalisé
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 # Create your views here.
 
@@ -68,11 +70,15 @@ class RegisterView(CreateView):
         response = super().form_valid(form) # Appelle la méthode parente pour finaliser le processus
         return response
     
-class FormationDetailView(DetailView):
+#@login_required(login_url="login")
+class FormationDetailView(LoginRequiredMixin,DetailView):
     """
     Vue de détail pour une formation spécifique.
     Django récupère automatiquement la formation grâce à l'ID (pk) passé dans l'URL.
     """
+    
+    
+    
     model = Formation # Le modèle concerné
     template_name = 'formation_detail.html' # Le template à utiliser
     context_object_name = 'formation' # Le nom de la variable dans le template
@@ -83,6 +89,7 @@ class FormationDetailView(DetailView):
         if formation.title == "Alibaba":
             context["premium"] = 36.73
         return context
+    
 
 class ChapterDetailView(DetailView):
     """

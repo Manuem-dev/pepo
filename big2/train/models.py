@@ -1,3 +1,5 @@
+from django.forms import PasswordInput
+from django.db.models import CharField
 from django.db import models
 
 # Create your models here.
@@ -27,4 +29,8 @@ class Formation(models.Model):
 
     def __str__(self):
         return self.title
+    
+
+
+
     

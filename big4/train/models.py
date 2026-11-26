@@ -15,9 +15,9 @@ class Formation(models.Model):
 
     # Choix possibles pour le champ 'level'
     LEVEL_CHOICES = [
-        (deb_n, 'Débutant'),
-        (int_n, 'Intermédiaire'),
-        (adv_n, 'Avancé'),
+        ('déb', 'Débutant'),
+        ('inter', 'Intermédiaire'),
+        ('av', 'Avancé'),
     ]
     
     # Champs de la base de données

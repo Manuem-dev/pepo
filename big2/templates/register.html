@@ -1,1 +1,23 @@
 {% extends "base.html" %}
+
+{% block content %}
+
+    <form action="" method="">
+        {% csrf_token %}
+
+        <input type="text" name="title" placeholder="The title">
+        <br><br>
+        <input type="text" name="description" placeholder="The description">
+        <br><br>
+        <input type="file" name="image">
+        <br><br>
+        <select name="level">
+            <option value="deb_n">Débutant</option>
+            <option value="int-n">Intermédiaire</option>
+            <option value="adv_n">Avancé</option>
+        </select>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+{% endblock content %}
